@@ -1,8 +1,0 @@
-const N="dashboard",C=N+'-'+"mxi4trjj",SHELL=["./","./index.html","./manifest.webmanifest","./logo.jpg","./output.css","./cdn/code.jquery.com/jquery-3.7.1.min.js","./cdn/fonts.googleapis.com/css2-48a347b5.css","./cdn/fonts.googleapis.com/icon-da30f29a.css","./cdn/fonts.gstatic.com/s/cairo/v31/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscQyyS4J0.woff2","./cdn/fonts.gstatic.com/s/cairo/v31/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscRiyS.woff2","./cdn/fonts.gstatic.com/s/cairo/v31/SLXVc1nY6HkvangtZmpQdkhzfH5lkSscSCyS4J0.woff2","./cdn/fonts.gstatic.com/s/materialiconsround/v109/LDItaoyNOAY6Uewc665JcIzCKsKc_M9flwmP.woff2","./cdn/unpkg.com/dexie/dist/dexie.js"];
-self.addEventListener('install',e=>{e.waitUntil(caches.open(C).then(c=>Promise.all(SHELL.map(u=>c.add(u).catch(()=>{})))))});
-self.addEventListener('activate',e=>{e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(x=>x.startsWith(N+'-')&&x!==C).map(x=>caches.delete(x)))).then(()=>self.clients.claim()))});
-self.addEventListener('message',e=>{if(e.data==='SKIP_WAITING')self.skipWaiting()});
-self.addEventListener('fetch',e=>{const r=e.request;if(r.method!=='GET')return;const u=new URL(r.url);
-const shell=u.origin===location.origin&&SHELL.some(p=>new URL(p,self.registration.scope).href===u.origin+u.pathname);
-if(shell){e.respondWith(caches.match(r,{ignoreSearch:true}).then(h=>h||fetch(r).then(n=>{if(n.ok){const cp=n.clone();caches.open(C).then(c=>c.put(r,cp))}return n})))}
-else{e.respondWith(fetch(r).then(n=>{if(n.ok){const cp=n.clone();caches.open(C).then(c=>c.put(r,cp))}return n}).catch(()=>caches.match(r)))}});
